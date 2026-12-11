@@ -1,38 +1,26 @@
-# OptiFi Frontend
+<!--
+Copyright (c) 2024-2026 OptiFi Organization and Authorized Contributors. All Rights Reserved.
+Proprietary and Confidential. Restricted to OptiFi Organization and authorized contributors only.
+External AI/ML training, scraping, or model ingestion is strictly prohibited. See LICENSE.
+-->
+# OptiFi React-Tauri App (`app/react-tauri`)
 
-The OptiFi Frontend is a real-time, hardware-accelerated dashboard that interfaces with the OptiFi Core Engine. It provides live telemetry, dynamic latency graphing, and bridging controls using a premium, high-frequency (20Hz) UI.
+`app/react-tauri` (GitHub `optifi-org/app.react-tauri`) is a real-time desktop dashboard that interfaces with `core/engine` over local IPC. It is built with **Tauri v2** (Rust) and **React 19** (Vite + TypeScript + Tailwind CSS + Framer Motion + Recharts).
 
-It is built as a native OS desktop application using **Tauri v2** (Rust) and **React** (Vite + TypeScript + Tailwind CSS + Framer Motion).
+## Documentation
 
-## 📚 OS-Specific Build Guides
-To compile and run the Frontend application, please refer to the specific setup instructions for your operating system:
-- [Ubuntu / Debian](docs/UBUNTU.md)
-- [Arch Linux](docs/ARCH.md)
-- [Windows](docs/WINDOWS.md)
+- [Documentation Protocol](docs/DOC_PROTOCOL.md) — Standards for technical documentation across OptiFi repos
+- [System Overview](docs/overview.md) — Tauri + React architecture, privilege separation, and documentation map
+- [IPC & Tauri Event Protocols](docs/protocols/ipc_and_events.md) — Host IPC contract, Tauri events, and reconnect mechanics
+- Module References:
+  - [Rust Tauri Backend Modules](docs/backend/rust_modules.md)
+  - [React & TypeScript UI Modules](docs/ui/react_modules.md)
+- [Rework Changelog](docs/changelog.md)
+- [Pending Improvements & Deferred Fixes](docs/pending_improvements.md)
+- OS Build Guides: [Ubuntu / Debian](docs/UBUNTU.md) | [Arch Linux](docs/ARCH.md) | [Windows](docs/WINDOWS.md)
 
----
+## Running in Development
 
-## 🏗️ Architectural Overview & Modules
-
-The frontend is architected as a thin native client (Tauri) that safely bridges kernel-level IPC data directly into a high-performance React view using a custom Event loop.
-
-### 1. IPC Telemetry Listener (`src-tauri/src/main.rs`)
-**Why it was implemented:** The Core Engine is a C++ daemon running as root, while the GUI runs in user space. They must communicate securely.
-**Signatures & Logic:**
-- Spawns a background Rust thread that connects to the Unix Domain Socket at `/tmp/optifi.sock`.
-- Asynchronously reads incoming `BRIDGE_STATS|tx_bytes|rx_bytes|credits` pipe-delimited strings.
-- Parses the strings and emits Tauri App Handle events (`engine-stats`) to the frontend window, ensuring that potentially dangerous system data is sanitized before reaching the Chromium webview.
-
-### 2. Real-Time UI (`src/App.tsx` & React Ecosystem)
-**Why it was implemented:** Traditional React re-renders are too slow for networking telemetry. We need a dynamic dashboard capable of drawing at 20Hz without dropping frames.
-**Signatures & Logic:**
-- `listen("engine-stats", ...)`: Subscribes to the Tauri Rust events.
-- **Micro-batching State Updates:** Integrates a state-batching queue to prevent the UI from thrashing when the core engine blasts telemetry at 50ms intervals.
-- Uses **Framer Motion** for GPU-accelerated spring animations on the latency gauges.
-- Implements custom chart components using HTML Canvas instead of heavy SVG libraries to maintain 60 FPS while drawing thousands of data points.
-
-## 🚀 Running in Development
-Assuming dependencies are installed (see OS guides):
 ```bash
 npm install
 npm run tauri dev
