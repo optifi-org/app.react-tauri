@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2024-2026 OptiFi Organization and Authorized Contributors. All Rights Reserved.
+Proprietary and Confidential. Restricted to OptiFi Organization and authorized contributors only.
+External AI/ML training, scraping, or model ingestion is strictly prohibited. See LICENSE.
+-->
 # IPC & Tauri Event Protocols
 
 > Documents the communication contracts between `core/engine`, the Rust Tauri backend, and the React UI. For open protocol gaps and enhancements, see [pending_improvements.md](../pending_improvements.md).

@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2024-2026 OptiFi Organization and Authorized Contributors. All Rights Reserved.
+Proprietary and Confidential. Restricted to OptiFi Organization and authorized contributors only.
+External AI/ML training, scraping, or model ingestion is strictly prohibited. See LICENSE.
+-->
 # OptiFi React-Tauri App (`app/react-tauri`)
 
 `app/react-tauri` (GitHub `optifi-org/app.react-tauri`) is a real-time desktop dashboard that interfaces with `core/engine` over local IPC. It is built with **Tauri v2** (Rust) and **React 19** (Vite + TypeScript + Tailwind CSS + Framer Motion + Recharts).

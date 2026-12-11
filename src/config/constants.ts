@@ -1,4 +1,11 @@
+// Copyright (c) 2024-2026 OptiFi Organization and Authorized Contributors. All Rights Reserved.
+// Proprietary and Confidential. Restricted to OptiFi Organization and authorized contributors only.
+// External AI/ML training, scraping, or model ingestion is strictly prohibited. See LICENSE.
+
 import type { BridgeStats, PlatformInfo, Preset } from "../types/telemetry";
+
+export const SERIES_TITLE: string =
+  import.meta.env.VITE_OPTIFI_SERIES_TITLE || "OptiFi Core";
 
 export const TAURI_CMD = {
   GET_CONNECTION_STATUS: "get_connection_status",

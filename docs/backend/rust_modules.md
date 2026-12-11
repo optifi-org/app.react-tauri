@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2024-2026 OptiFi Organization and Authorized Contributors. All Rights Reserved.
+Proprietary and Confidential. Restricted to OptiFi Organization and authorized contributors only.
+External AI/ML training, scraping, or model ingestion is strictly prohibited. See LICENSE.
+-->
 # Rust Tauri Backend Modules (`src-tauri/src/`)
 
 > Covers [constants.rs](../../src-tauri/src/config/constants.rs), [protocol.rs](../../src-tauri/src/ipc/protocol.rs), [mod.rs](../../src-tauri/src/ipc/mod.rs), [linux.rs](../../src-tauri/src/ipc/linux.rs), [windows.rs](../../src-tauri/src/ipc/windows.rs), [mock.rs](../../src-tauri/src/ipc/mock.rs), [commands.rs](../../src-tauri/src/commands.rs), [telemetry_worker.rs](../../src-tauri/src/telemetry_worker.rs), [lib.rs](../../src-tauri/src/lib.rs), and [main.rs](../../src-tauri/src/main.rs).

@@ -1,3 +1,8 @@
+<!--
+Copyright (c) 2024-2026 OptiFi Organization and Authorized Contributors. All Rights Reserved.
+Proprietary and Confidential. Restricted to OptiFi Organization and authorized contributors only.
+External AI/ML training, scraping, or model ingestion is strictly prohibited. See LICENSE.
+-->
 # React & TypeScript UI Modules (`src/`)
 
 > Covers [constants.ts](../../src/config/constants.ts), [telemetry.ts](../../src/types/telemetry.ts), [ipc_service.ts](../../src/services/ipc_service.ts), [use_optifi_telemetry.ts](../../src/hooks/use_optifi_telemetry.ts), `src/components/*`, [App.tsx](../../src/App.tsx), and [App.css](../../src/App.css).
